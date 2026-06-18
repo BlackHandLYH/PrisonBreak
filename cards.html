@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <title>逃出生天 · 动态卡牌图鉴</title>
+    <link rel="stylesheet" href="./cards-catalog.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="catalog-header">
+      <a class="back-link" href="./index.html">返回游戏</a>
+      <div class="heading-copy">
+        <p class="eyebrow">LIVE CARD DATABASE · <span id="versionLabel">读取版本中</span></p>
+        <h1>逃出生天 · 卡牌图鉴</h1>
+        <p>
+          本页直接读取当前目录的 <code>cards.js</code>。卡牌定义发生变化后，刷新页面即可同步。
+        </p>
+      </div>
+      <div class="source-state" id="sourceState" aria-live="polite">
+        <i></i>
+        <span>正在读取当前规则</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="overview" aria-labelledby="overviewTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURRENT RULESET</p>
+            <h2 id="overviewTitle">当前规则快照</h2>
+          </div>
+          <div class="rules-fingerprint">
+            <span>规则指纹</span>
+            <code id="rulesHash">计算中</code>
+          </div>
+        </div>
+
+        <div class="metric-grid" id="metricGrid"></div>
+
+        <div class="rule-strip">
+          <article>
+            <span>房间找牌基础概率</span>
+            <strong id="baseFindChance">--</strong>
+          </article>
+          <article>
+            <span id="strideChargeLabel">固有移动牌充能</span>
+            <strong id="strideCharge">--</strong>
+          </article>
+          <article>
+            <span id="sprintLimitLabel">持续移动上限</span>
+            <strong id="sprintLimit">--</strong>
+          </article>
+          <article>
+            <span>普通房间牌总权重</span>
+            <strong id="totalWeight">--</strong>
+          </article>
+        </div>
+
+        <aside class="balance-state" id="balanceState">
+          <strong>平衡数据检查中</strong>
+          <span>正在比较自动模拟报告与当前游戏规则。</span>
+        </aside>
+      </section>
+
+      <section class="catalog" aria-labelledby="catalogTitle">
+        <div class="section-heading catalog-heading">
+          <div>
+            <p class="eyebrow">CARD INDEX</p>
+            <h2 id="catalogTitle">全部卡牌</h2>
+            <p class="color-note">卡面颜色与左上角图标均由第一枚“首要标签”决定。</p>
+          </div>
+          <p id="resultCount">读取中</p>
+        </div>
+
+        <div class="controls" aria-label="卡牌筛选">
+          <label class="search-control">
+            <span>搜索</span>
+            <input id="searchInput" type="search" placeholder="名称、描述、ID、标签" autocomplete="off" />
+          </label>
+          <label>
+            <span>来源</span>
+            <select id="typeFilter">
+              <option value="all">全部卡牌</option>
+              <option value="setupInnate">开局可选固有牌</option>
+              <option value="otherInnate">默认 / 状态固有牌</option>
+              <option value="ordinary">普通房间牌</option>
+              <option value="special">唯一 / 衍生牌</option>
+            </select>
+          </label>
+          <label>
+            <span>费用</span>
+            <select id="costFilter">
+              <option value="all">全部费用</option>
+              <option value="passive">被动</option>
+              <option value="0">免费</option>
+              <option value="1">1 回合</option>
+              <option value="2">2 回合</option>
+              <option value="3plus">3 回合及以上</option>
+            </select>
+          </label>
+          <label>
+            <span>标签</span>
+            <select id="tagFilter"></select>
+          </label>
+          <button id="resetFilters" type="button">清空筛选</button>
+        </div>
+
+        <div class="tag-quick-filter" id="tagQuickFilter" aria-label="按标签快速筛选"></div>
+        <div class="rarity-quick-filter" id="rarityQuickFilter" aria-label="按稀有度快速筛选"></div>
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-state hidden" id="emptyState">没有符合当前筛选条件的卡牌。</div>
+      </section>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="catalog-card">
+        <div class="card-topline">
+          <i class="card-icon"></i>
+          <strong class="card-cost"></strong>
+        </div>
+        <div class="card-title">
+          <h3></h3>
+        </div>
+        <div class="card-tags"></div>
+        <p class="card-description"></p>
+        <p class="card-name-source"></p>
+        <dl class="card-details">
+          <div>
+            <dt>目标方式</dt>
+            <dd class="card-target"></dd>
+          </div>
+          <div>
+            <dt>房间权重</dt>
+            <dd class="card-weight"></dd>
+          </div>
+          <div>
+            <dt>相对出现率</dt>
+            <dd class="card-rate"></dd>
+          </div>
+        </dl>
+        <div class="simulation-metrics hidden">
+          <span><small>平均获得</small><b data-sim="acquired"></b></span>
+          <span><small>平均使用</small><b data-sim="used"></b></span>
+          <span><small>使用胜率</small><b data-sim="winRate"></b></span>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./cards-catalog.js"></script>
+  </body>
+</html>

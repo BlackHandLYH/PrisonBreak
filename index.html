@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11130f" />
+    <title>逃出生天 v0.3 · 单人桌游</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">逃</div>
+          <div>
+            <p class="eyebrow">SOLO PRISON BREAK · v0.3</p>
+            <h1>逃出生天</h1>
+          </div>
+        </div>
+        <div class="top-stats">
+          <div class="stat">
+            <span>当前天数</span>
+            <strong id="dayLabel">01 / 10</strong>
+          </div>
+          <div class="stat">
+            <span>今日回合</span>
+            <strong id="turnLabel">01 / 12</strong>
+          </div>
+          <div class="stat danger-stat">
+            <span>处刑倒计时</span>
+            <strong id="countdownLabel">10 天</strong>
+          </div>
+          <a class="outline-button" href="./cards.html">卡牌图鉴</a>
+          <button class="icon-button" id="rulesButton" type="button" aria-label="查看规则">?</button>
+          <button class="outline-button" id="restartButton" type="button">重新部署</button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <aside class="panel left-panel">
+          <section>
+            <p class="section-kicker">MISSION</p>
+            <h2>越狱目标</h2>
+            <p class="muted">在处刑期限结束前定位监狱边缘，从任意连通的外墙逃离。</p>
+            <div class="progress-track"><div id="turnProgress"></div></div>
+            <div class="mission-row">
+              <span>今日剩余回合</span>
+              <strong id="actionsLeft">12</strong>
+            </div>
+            <div class="inspection-warning hidden" id="inspectionWarning" role="alert">
+              回合结束将启动查房，请确保本回合结束时处于监牢房中！
+            </div>
+          </section>
+
+          <div class="divider"></div>
+
+          <section>
+            <p class="section-kicker">CURRENT ROOM</p>
+            <h2>所在房间</h2>
+            <div class="current-room-card">
+              <span id="roomCoordinate">监牢房 · 已进入</span>
+              <strong id="roomPattern">ABCDEF</strong>
+              <p id="accessibleText">当前可抵达所有墙面</p>
+            </div>
+          </section>
+
+          <div class="divider"></div>
+
+          <section class="legend">
+            <p class="section-kicker">BOARD INTEL</p>
+            <h2>图例</h2>
+            <div><i class="legend-dot player-dot"></i><span>当前位置</span></div>
+            <div><i class="legend-dot jail-dot"></i><span>已揭示监牢房</span></div>
+            <div><i class="legend-dot card-dot"></i><span>已揭示但从未进入</span></div>
+            <div><i class="legend-dot route-dot"></i><span>已进入并搜查</span></div>
+            <div><i class="legend-dot pending-card-dot"></i><span>有待拾取卡牌</span></div>
+            <div><i class="legend-dot target-dot"></i><span>可选择目标</span></div>
+            <div><i class="legend-dot fog-dot"></i><span>远处视野衰减</span></div>
+          </section>
+        </aside>
+
+        <section class="board-stage">
+          <div class="hope-exit-glow" id="hopeExitGlow" aria-hidden="true"></div>
+          <div class="board-status-bar">
+            <span class="board-status-label">CURRENT STATUS</span>
+            <div class="player-statuses" id="playerStatuses" aria-label="当前状态"></div>
+          </div>
+          <div class="stage-heading">
+            <div>
+              <p class="section-kicker">LOCAL PRISON MAP</p>
+              <h2 id="statusTitle">探索未知监狱，寻找边缘出口</h2>
+            </div>
+            <div class="zoom-controls">
+              <button type="button" id="zoomOut" aria-label="缩小">−</button>
+              <span id="zoomLabel">100%</span>
+              <button type="button" id="zoomIn" aria-label="放大">＋</button>
+            </div>
+          </div>
+          <div class="board-viewport" id="boardViewport">
+            <div class="board" id="board" role="grid" aria-label="局部监狱地图"></div>
+          </div>
+          <button class="return-current-room hidden" id="returnCurrentRoom" type="button">
+            回到当前房间
+          </button>
+          <div class="direction-dock" id="directionDock" aria-label="移动方向">
+            <span>可行方向</span>
+            <div class="direction-buttons">
+              <button data-direction="A" type="button"><b>A</b><small>上</small></button>
+              <button data-direction="B" type="button"><b>B</b><small>右上</small></button>
+              <button data-direction="C" type="button"><b>C</b><small>右下</small></button>
+              <button data-direction="D" type="button"><b>D</b><small>下</small></button>
+              <button data-direction="E" type="button"><b>E</b><small>左下</small></button>
+              <button data-direction="F" type="button"><b>F</b><small>左上</small></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel right-panel">
+          <section class="card-inspector">
+            <p class="section-kicker">ACTIVE CARD</p>
+            <h2 id="activeCardName">未选择卡牌</h2>
+            <p id="activeCardDescription" class="muted">首次进入新房间时，默认有 50% 概率找到普通卡牌。</p>
+            <div id="activeCardTags"></div>
+            <div id="actionBadge" class="action-badge neutral">等待行动</div>
+            <button id="cancelCard" class="text-button hidden" type="button">取消使用</button>
+          </section>
+
+          <div class="divider"></div>
+
+          <section class="log-section">
+            <div class="section-heading-row">
+              <div>
+                <p class="section-kicker">PRISON LOG</p>
+                <h2>行动记录</h2>
+              </div>
+              <span class="live-dot">LIVE</span>
+            </div>
+            <ol id="gameLog" class="game-log"></ol>
+          </section>
+        </aside>
+      </main>
+
+      <section class="hand-area">
+        <div class="hand-heading">
+          <div>
+            <p class="section-kicker">CONTRABAND</p>
+            <h2>普通手牌 <span id="handCount">0</span> / <b id="handLimit">5</b></h2>
+          </div>
+          <p>首次进入新房间时有概率找到普通卡牌 · 固有卡牌不会因查房丢失</p>
+        </div>
+        <div class="hand-layout">
+          <div class="hand" id="hand"></div>
+          <aside class="innate-slot">
+            <span>固有卡牌 · 默认 / 本局选择</span>
+            <div id="innateHand"></div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop visible" id="setupModal">
+      <section class="modal setup-modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+        <button class="modal-close hidden" type="button" data-close-modal aria-label="关闭">×</button>
+        <p class="section-kicker">PRISON INTAKE</p>
+        <h2 id="setupTitle">今晚，必须逃出去。</h2>
+        <p>你被关在一座巨大的六边形监狱深处。地图被浓雾遮蔽，只有亲自探索过的路线会逐渐清晰。找到监狱边缘并穿过外墙，才能逃出生天。</p>
+
+        <div class="setup-guide">
+          <article>
+            <strong>探索与通路</strong>
+            <p>每个房间的字母代表墙面，斜线分隔互不连通的通道。移动会消耗 1 回合，卡牌可以改变移动、地图和时间。</p>
+          </article>
+          <article>
+            <strong>十天期限</strong>
+            <p>每天有 12 回合。第 10 天结束前仍未越狱，游戏失败；部分卡牌可以延后处刑期限。</p>
+          </article>
+          <article>
+            <strong>每日查房</strong>
+            <p>一天结束时必须躲在监牢房。若停留在通道房，会被抓回监牢房并失去全部普通手牌。</p>
+          </article>
+          <article>
+            <strong>房间卡牌</strong>
+            <p>首次进入新房间时，默认有 50% 概率找到普通卡牌。进入前无法预知结果，已经进入过的房间不会再次产牌。</p>
+          </article>
+        </div>
+
+        <div class="innate-picker">
+          <div class="setup-section-title">
+            <p class="section-kicker">CHOOSE ONE</p>
+            <h3>选择本局固有卡牌</h3>
+            <span>标签概括卡牌功能；主动牌可重复使用，被动牌持续生效。</span>
+          </div>
+          <div class="innate-options"></div>
+        </div>
+
+        <div class="setup-footer">
+          <div class="setup-compact-options">
+            <label>
+              <span>棋盘边长 <output id="sizeOutput">50</output></span>
+              <input id="boardSize" type="range" min="50" max="80" value="50" />
+              <small>共 <b id="boardCellCount">7351</b> 个房间</small>
+            </label>
+            <label>
+              <span>监牢比例 <output id="jailRatioOutput">10%</output></span>
+              <input id="jailRatio" type="range" min="5" max="25" value="10" />
+              <small>监牢房至少四通且内部互连</small>
+            </label>
+          </div>
+          <button class="primary-button" id="startButton" type="button">带上固有卡牌，开始越狱</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="rulesModal">
+      <section class="modal rules-modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+        <p class="section-kicker">FIELD MANUAL</p>
+        <h2 id="rulesTitle">v0.3 越狱守则</h2>
+        <div class="rules-grid">
+          <div>
+            <strong>房间与通路</strong>
+            <p>监牢房至少有四个相互连通的出入口；通道房可能分叉、独立分组或形成死胡同。相邻房间的门始终双向对应。</p>
+          </div>
+          <div>
+            <strong>局部视野</strong>
+            <p>走过路径附近 2 格清晰可见，3 格为 60%，4 格为 30%，更远区域不会显示。</p>
+          </div>
+          <div>
+            <strong>房间卡牌</strong>
+            <p>首次进入新房间时默认有 50% 概率找到普通卡牌，进入前无法预知。已经进入过的房间不会再次产牌。</p>
+          </div>
+          <div>
+            <strong>每日查房</strong>
+            <p>每天 12 回合。查房时若停在通道房且没有隐身保护，会被抓回随机监牢房并失去所有普通手牌，固有卡牌不受影响。</p>
+          </div>
+          <div>
+            <strong>固有卡牌</strong>
+            <p>每局固定携带「回城读条」，并额外选择一张固有卡牌。主动牌可重复使用；被动牌不能使用，但效果持续生效。固有牌不占手牌上限。</p>
+          </div>
+          <div>
+            <strong>卡牌标签</strong>
+            <p>每张卡牌可以具有多个标签，用于概括移动、揭示、改造、时间和手牌等主要功能。</p>
+            <div id="cardTagLegend"></div>
+          </div>
+          <div>
+            <strong>日末决策</strong>
+            <p>卡牌费用不会跨天。高费牌可以在当天最后阶段低价结算，但结算后仍会立刻启动查房。</p>
+          </div>
+        </div>
+        <button class="primary-button" data-close-modal type="button">明白了</button>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="resultModal">
+      <section class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-seal" id="resultSeal">逃</div>
+        <p class="section-kicker" id="resultKicker">MISSION COMPLETE</p>
+        <h2 id="resultTitle">你逃出生天了</h2>
+        <p id="resultText"></p>
+        <button class="primary-button" id="playAgainButton" type="button">重新部署监狱</button>
+      </section>
+    </div>
+
+    <div class="modal-backdrop inspection-modal-backdrop" id="inspectionModal">
+      <section class="modal inspection-modal" role="status" aria-live="assertive">
+        <div class="inspection-scan" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="section-kicker" id="inspectionKicker">NIGHT INSPECTION</p>
+        <h2 id="inspectionTitle">第 1 天结束...</h2>
+        <p id="inspectionText">典狱长查房中...</p>
+      </section>
+    </div>
+
+    <div class="card-detail-tooltip hidden" id="cardDetailTooltip" role="tooltip"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
