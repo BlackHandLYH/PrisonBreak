@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#11130f" />
     <title>逃出生天 · 动态卡牌图鉴</title>
-    <link rel="stylesheet" href="./cards-catalog.css" />
+    <link rel="stylesheet" href="./app/cards-catalog.css" />
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
@@ -16,7 +16,7 @@
         <p class="eyebrow">LIVE CARD DATABASE · <span id="versionLabel">读取版本中</span></p>
         <h1>逃出生天 · 卡牌图鉴</h1>
         <p>
-          本页直接读取当前目录的 <code>cards.js</code>。卡牌定义发生变化后，刷新页面即可同步。
+          本页直接读取 <code>app/cards.js</code>。卡牌定义发生变化后，刷新页面即可同步。
         </p>
       </div>
       <div class="source-state" id="sourceState" aria-live="polite">
@@ -149,6 +149,6 @@
       </article>
     </template>
 
-    <script type="module" src="./cards-catalog.js"></script>
+    <script type="module" src="./app/cards-catalog.js"></script>
   </body>
 </html>

@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test",
-    "simulate": "node balance-sim.js",
-    "simulate:quick": "node balance-sim.js --games 1000 --boards 4 --output balance-report-quick.html --summary balance-summary-quick.json --details balance-games-quick.ndjson"
+    "start": "node app/server.js",
+    "test": "node --test app",
+    "simulate": "node app/balance-sim.js --output app/balance-report.html --summary app/balance-summary.json --details app/balance-games.ndjson",
+    "simulate:quick": "node app/balance-sim.js --games 1000 --boards 4 --output app/balance-report-quick.html --summary app/balance-summary-quick.json --details app/balance-games-quick.ndjson"
   }
 }

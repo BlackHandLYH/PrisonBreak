@@ -13,6 +13,7 @@ import {
 } from "./cards.js";
 
 const RULE_FILES = ["cards.js", "engine.js", "game.js", "simulation-core.js"];
+const APP_BASE = "./app/";
 
 const TARGET_LABELS = {
   instant: "立即生效",
@@ -319,7 +320,7 @@ async function currentRulesHash() {
   let length = 0;
   for (const file of RULE_FILES) {
     const nameBytes = new TextEncoder().encode(file);
-    const response = await fetch(`./${file}`, { cache: "no-store" });
+    const response = await fetch(`${APP_BASE}${file}`, { cache: "no-store" });
     if (!response.ok) throw new Error(`无法读取 ${file}`);
     const fileBytes = new Uint8Array(await response.arrayBuffer());
     chunks.push(nameBytes, fileBytes);
@@ -339,7 +340,7 @@ async function currentRulesHash() {
 
 async function loadBalanceSummary(rulesHash) {
   try {
-    const response = await fetch("./balance-summary.json", { cache: "no-store" });
+    const response = await fetch(`${APP_BASE}balance-summary.json`, { cache: "no-store" });
     if (!response.ok) throw new Error("未找到平衡报告");
     balanceSummary = await response.json();
     balanceMatchesRules = balanceSummary.config?.rulesHash === rulesHash;

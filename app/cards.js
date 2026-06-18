@@ -14,18 +14,18 @@ export const CARD_TAGS = Object.freeze([
 ]);
 
 export const CARD_TAG_VISUALS = Object.freeze({
-  固有: { color: "#4f8cff", rgb: "79, 140, 255", icon: "./assets/固有.svg" },
-  移动: { color: "#a8e8ff", rgb: "168, 232, 255", icon: "./assets/移动.svg" },
-  揭示: { color: "#d7f25d", rgb: "215, 242, 93", icon: "./assets/揭示.svg" },
-  改造: { color: "#f09945", rgb: "240, 153, 69", icon: "./assets/改造.svg" },
-  任务: { color: "#7cc6ff", rgb: "124, 198, 255", icon: "./assets/任务.svg" },
-  奖励: { color: "#ffdf72", rgb: "255, 223, 114", icon: "./assets/奖励.svg" },
-  时间: { color: "#bb8bff", rgb: "187, 139, 255", icon: "./assets/时间.svg" },
-  手牌: { color: "#ffca5d", rgb: "255, 202, 93", icon: "./assets/手牌.svg" },
-  避险: { color: "#56dcb9", rgb: "86, 220, 185", icon: "./assets/防护.svg" },
-  定位: { color: "#c6ced7", rgb: "198, 206, 215", icon: "./assets/情报.svg" },
-  赌博: { color: "#ff5fb8", rgb: "255, 95, 184", icon: "./assets/赌博.svg" },
-  越狱: { color: "#ff7760", rgb: "255, 119, 96", icon: "./assets/越狱.svg" }
+  固有: { color: "#4f8cff", rgb: "79, 140, 255", icon: "./app/assets/固有.svg" },
+  移动: { color: "#a8e8ff", rgb: "168, 232, 255", icon: "./app/assets/移动.svg" },
+  揭示: { color: "#d7f25d", rgb: "215, 242, 93", icon: "./app/assets/揭示.svg" },
+  改造: { color: "#f09945", rgb: "240, 153, 69", icon: "./app/assets/改造.svg" },
+  任务: { color: "#7cc6ff", rgb: "124, 198, 255", icon: "./app/assets/任务.svg" },
+  奖励: { color: "#ffdf72", rgb: "255, 223, 114", icon: "./app/assets/奖励.svg" },
+  时间: { color: "#bb8bff", rgb: "187, 139, 255", icon: "./app/assets/时间.svg" },
+  手牌: { color: "#ffca5d", rgb: "255, 202, 93", icon: "./app/assets/手牌.svg" },
+  避险: { color: "#56dcb9", rgb: "86, 220, 185", icon: "./app/assets/防护.svg" },
+  定位: { color: "#c6ced7", rgb: "198, 206, 215", icon: "./app/assets/情报.svg" },
+  赌博: { color: "#ff5fb8", rgb: "255, 95, 184", icon: "./app/assets/赌博.svg" },
+  越狱: { color: "#ff7760", rgb: "255, 119, 96", icon: "./app/assets/越狱.svg" }
 });
 
 export const CARD_RARITIES = Object.freeze(["常见", "稀有", "传奇"]);
